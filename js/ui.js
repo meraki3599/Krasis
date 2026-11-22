@@ -51,7 +51,7 @@
   ui.btn = function (label, href, opts) {
     opts = opts || {};
     return '<a class="btn ' + (opts.cls || "") + '" href="' + esc(href) + '" data-magnetic>' +
-      '<span class="btn__dot" aria-hidden="true"></span><span>' + esc(label) + "</span>" + ui.arrow() + "</a>";
+      '<span>' + esc(label) + "</span>" + ui.arrow() + "</a>";
   };
 
   // Primary "Book now" (the quote builder) beside a quieter "Enquire" (the contact form)
@@ -68,7 +68,7 @@
       var items = p.features.map(function (f) {
         return "<li>" + ui.star() + "<span>" + esc(f) + "</span></li>";
       }).concat(p.extras.map(function (f) {
-        return '<li class="is-extra">' + ui.star() + "<span>" + esc(f) + '</span><span class="dot-accent" aria-label="Premium extra"></span></li>';
+        return '<li class="is-extra">' + ui.star() + "<span>" + esc(f) + '</span></li>';
       })).join("");
       return '<article class="plan plan--' + p.id + '" aria-labelledby="plan-' + p.id + (opts.idSuffix || "") + '">' +
         '<h3 class="plan__name label" id="plan-' + p.id + (opts.idSuffix || "") + '">' + esc(p.name) + "</h3>" +

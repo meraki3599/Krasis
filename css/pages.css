@@ -137,8 +137,6 @@
   color: var(--text);
 }
 .wintro__side { max-width: 34ch; padding-bottom: 0.4em; }
-.wintro__hint { margin-top: 16px; display: flex; gap: 12px; align-items: center; }
-.wintro__hint span { display: inline-block; animation: nudge 2.2s var(--ease-inout) infinite; }
 
 /* Client cards: wide landscape panels, sized so the row always runs past the screen edge */
 .wcard {

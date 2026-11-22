@@ -35,7 +35,6 @@
         '<h2 class="wintro__title upper" id="work-title" data-anim="lines">' + K.esc(c.title) + "</h2>" +
         '<div class="wintro__side">' +
         '<p class="lead wintro__sub" data-anim="fade">' + K.esc(c.subtitle) + "</p>" +
-        '<p class="label wintro__hint" aria-hidden="true">Scroll <span>→</span></p>' +
         "</div></div>" +
         '<div class="hscroll__viewport"><ul class="hscroll__track">' +
         ordered.map(card).join("") +

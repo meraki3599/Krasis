@@ -56,7 +56,7 @@
         field("message", "Message", "textarea", { required: true }) +
         // Honeypot: hidden from people, tempting for bots
         '<div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>' +
-        '<div class="form__foot"><button class="btn btn--lg" type="submit" data-magnetic><span class="btn__dot" aria-hidden="true"></span><span>Send enquiry</span>' + K.ui.arrow() + "</button>" +
+        '<div class="form__foot"><button class="btn btn--lg" type="submit" data-magnetic><span>Send enquiry</span>' + K.ui.arrow() + "</button>" +
         '<p class="form__status" data-form-status role="alert"></p></div>' +
         "</form>" +
         '<div class="form-success" hidden tabindex="-1">' +

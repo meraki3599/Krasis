@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://krasis.in/assets/og/og-card.png">
   <link rel="preload" href="/assets/fonts/montserrat-latin-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/book.css?v=2">
+  <link rel="stylesheet" href="/css/book.css?v=3">
   <script>document.documentElement.className = "js";</script>
 </head>
 <body>
@@ -38,14 +38,14 @@
       <div class="bands" aria-hidden="true"><span class="band band--a"></span><span class="band band--b"></span><span class="band band--c"></span></div>
       <span class="plus plus--tl" aria-hidden="true"></span><span class="plus plus--tr plus--accent" aria-hidden="true"></span>
       <div class="container hero__inner">
-        <p class="label hero__eyebrow" data-hero><span class="dot"></span>Krasis — Book now</p>
+        <p class="label hero__eyebrow" data-hero>Krasis — Book now</p>
         <h1 class="hero__title">
           <span class="line"><span>Build your</span></span>
           <span class="line serif"><span>website.</span></span>
         </h1>
         <p class="hero__lead" data-hero>Choose a package, add exactly what you need and watch your price update live. Everything in your package is guaranteed. No hidden fees.</p>
         <div class="hero__row" data-hero>
-          <a class="btn btn--lg" href="#step-1" data-scroll><span>Start building</span><svg class="btn__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="btn__dot"></span></a>
+          <a class="btn btn--lg" href="#step-1" data-scroll><span>Start building</span><svg class="btn__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
           <dl class="hero__stats">
             <div><dt class="label">Packages</dt><dd id="statPkgs">02</dd></div>
             <div><dt class="label">Add-ons</dt><dd id="statAddons">00</dd></div>
@@ -53,7 +53,6 @@
           </dl>
         </div>
       </div>
-      <span class="hero__scroll label" aria-hidden="true">Scroll</span>
     </section>
 
     <div class="container layout">
@@ -100,7 +99,7 @@
             <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           </div>
           <div class="submit-row">
-            <button class="btn btn--lg btn--solid" type="submit" id="submitBtn"><span class="btn__label">Send my quote</span><svg class="btn__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="btn__dot"></span></button>
+            <button class="btn btn--lg btn--solid" type="submit" id="submitBtn"><span class="btn__label">Send my quote</span><svg class="btn__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
             <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </div>
         </section>
@@ -124,7 +123,7 @@
           <div class="summary__deposit"><span>Pay to confirm</span><strong id="sDeposit"></strong></div>
           <p class="summary__fine" id="sFine"></p>
           <div class="summary__actions">
-            <a class="btn summary__cta" href="#step-4" data-scroll><span>Continue</span><svg class="btn__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="btn__dot"></span></a>
+            <a class="btn summary__cta" href="#step-4" data-scroll><span>Continue</span><svg class="btn__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
             <button class="link-draw summary__copy label" type="button" id="copyBtn">Copy quote</button>
           </div>
         </div>
@@ -157,7 +156,7 @@
       <h2 class="done__title" id="doneTitle"><span class="line"><span>Quote</span></span><span class="line serif"><span>sent.</span></span></h2>
       <p class="done__lead" id="doneLead"></p>
       <div class="done__row">
-        <a class="btn btn--lg" href="/"><span>Back to krasis.in</span><svg class="btn__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="btn__dot"></span></a>
+        <a class="btn btn--lg" href="/"><span>Back to krasis.in</span><svg class="btn__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a>
         <button class="link-draw label" type="button" id="againBtn">Start a new quote</button>
       </div>
     </div>
@@ -166,11 +165,11 @@
   <div class="upsell" id="upsell" hidden>
     <div class="upsell__panel" role="dialog" aria-modal="true" aria-labelledby="upsellTitle" aria-describedby="upsellBody">
       <span class="plus plus--accent upsell__plus" aria-hidden="true"></span>
-      <p class="label upsell__eyebrow"><span class="dot"></span>A better deal</p>
+      <p class="label upsell__eyebrow">A better deal</p>
       <h2 class="upsell__title" id="upsellTitle"><span class="line"><span>Switch to Premium,</span></span><span class="line serif"><span id="upsellSave">save ₹5,000.</span></span></h2>
       <p class="upsell__body" id="upsellBody"></p>
       <div class="upsell__row">
-        <button class="btn btn--lg btn--solid" type="button" id="upsellSwitch"><span id="upsellSwitchLabel">Switch to Premium</span><svg class="btn__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span class="btn__dot"></span></button>
+        <button class="btn btn--lg btn--solid" type="button" id="upsellSwitch"><span id="upsellSwitchLabel">Switch to Premium</span><svg class="btn__arrow" viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
         <button class="link-draw label upsell__keep" type="button" id="upsellKeep">Keep Standard</button>
       </div>
     </div>
@@ -183,6 +182,6 @@
   <script defer src="/assets/vendor/CustomEase.min.js"></script>
   <script defer src="/assets/vendor/lenis.min.js"></script>
   <script defer src="/js/book/data.js?v=2"></script>
-  <script defer src="/js/book/app.js?v=2"></script>
+  <script defer src="/js/book/app.js?v=3"></script>
 </body>
 </html>

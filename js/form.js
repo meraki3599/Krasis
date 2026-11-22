@@ -130,7 +130,7 @@
         return;
       }
       submit.disabled = true;
-      submit.querySelector("span:not(.btn__dot)").textContent = "Sending";
+      submit.querySelector("span").textContent = "Sending";
       fetch(request.url, {
         method: "POST",
         headers: { "Accept": "application/json", "Content-Type": "application/json" },
@@ -140,7 +140,7 @@
         success(form, successEl);
       }).catch(function () {
         submit.disabled = false;
-        submit.querySelector("span:not(.btn__dot)").textContent = "Send enquiry";
+        submit.querySelector("span").textContent = "Send enquiry";
         status.innerHTML = 'Something went wrong sending the form. <a class="link-draw" href="' + K.esc(mailto(data)) + '">Send it by email instead</a>.';
       });
     });

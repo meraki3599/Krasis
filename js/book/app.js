@@ -256,7 +256,7 @@
       state.pkg = e.target.value;
       update({ pkgChanged: true });
       if (first) fly($(".pkg__price", e.target.closest(".pkg")), pkgById(state.pkg).price);
-      if (shouldUpsell(hadCount)) setTimeout(showUpsell, reduced ? 0 : 700);
+      if (shouldUpsell(hadCount)) queueUpsell(700);
     });
 
     $("#catBlocks").addEventListener("change", (e) => {
@@ -268,7 +268,7 @@
       if (!state.items[it.id]) delete state.items[it.id];
       update();
       if (input.checked) fly($("[data-price]", input.closest(".item")), it.price);
-      if (shouldUpsell(hadCount)) setTimeout(showUpsell, reduced ? 0 : 1100);
+      if (shouldUpsell(hadCount)) queueUpsell(1100);
     });
 
     $("#upsellSwitch").addEventListener("click", () => {
@@ -360,7 +360,13 @@
   const standardWithPremium = () => pkgById("standard").price + chosenPremium().reduce((sum, it) => sum + it.price, 0);
   const upsellSaving = () => standardWithPremium() - pkgById("premium").price;
   const listNames = (arr) => arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " and " + arr[arr.length - 1];
-  let upsellFocus = null;
+  let upsellFocus = null, upsellTimer = null, upsellTl = null;
+  // One pending pop-up at a time: ticking two features quickly must not start the entrance twice
+  function queueUpsell(delay) {
+    clearTimeout(upsellTimer);
+    upsellTimer = setTimeout(showUpsell, reduced ? 0 : delay);
+  }
+  const UPSELL_PARTS = [".upsell__panel", ".upsell__title .line > span", ".upsell__eyebrow", "#upsellBody", ".upsell__row"];
   function showUpsell() {
     if (premiumOnStandard() < UPSELL_AT) return;
     const saving = upsellSaving();
@@ -375,25 +381,36 @@
       (rest.length ? "them, plus " + listNames(rest.map((it) => it.name)) + "," : "every one of them") + " for " + inr(prem.price) + ".";
     $("#upsellSwitchLabel").textContent = "Switch to " + prem.name;
     const box = $("#upsell");
-    upsellFocus = document.activeElement;
+    // Already open (or closing): just refresh the text above and make sure it is fully shown
+    const reopen = !box.hidden;
+    if (!reopen) upsellFocus = document.activeElement;
     closeSheet();
     box.hidden = false;
     if (lenis) lenis.stop();
-    if (!reduced) {
-      gsap.timeline()
+    gsap.killTweensOf([box].concat(UPSELL_PARTS));
+    if (upsellTl) upsellTl.kill();
+    if (reduced || reopen) {
+      gsap.set(box, { backgroundColor: "rgba(0,0,0,0.66)" });
+      gsap.set(UPSELL_PARTS, { clearProps: "all" });
+    } else {
+      // fromTo with explicit end states, so an interrupted run can never leave the text hidden
+      upsellTl = gsap.timeline()
         .fromTo(box, { backgroundColor: "rgba(0,0,0,0)" }, { backgroundColor: "rgba(0,0,0,0.66)", duration: 0.6, ease: "power2.out" })
-        .fromTo(".upsell__panel", { clipPath: "inset(100% 0% 0% 0% round 24px)", y: 40 }, { clipPath: "inset(0% 0% 0% 0% round 24px)", y: 0, duration: 0.9, ease: "kInOut" }, 0)
-        .from(".upsell__title .line > span", { yPercent: 115, duration: 1.1, stagger: 0.08 }, 0.45)
-        .from([".upsell__eyebrow", "#upsellBody", ".upsell__row"], { opacity: 0, y: 20, duration: 0.9, stagger: 0.06 }, 0.6);
+        .fromTo(".upsell__panel", { opacity: 1, clipPath: "inset(100% 0% 0% 0% round 24px)", y: 40 }, { clipPath: "inset(0% 0% 0% 0% round 24px)", y: 0, duration: 0.9, ease: "kInOut" }, 0)
+        .fromTo(".upsell__title .line > span", { yPercent: 115 }, { yPercent: 0, duration: 1.1, stagger: 0.08 }, 0.45)
+        .fromTo([".upsell__eyebrow", "#upsellBody", ".upsell__row"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.06 }, 0.6)
+        .eventCallback("onComplete", () => gsap.set(UPSELL_PARTS, { clearProps: "all" }));
     }
     $("#upsellSwitch").focus({ preventScroll: true });
   }
   function hideUpsell() {
     const box = $("#upsell");
+    clearTimeout(upsellTimer);
     if (box.hidden) return;
+    if (upsellTl) { upsellTl.kill(); upsellTl = null; }
     const done = () => {
       box.hidden = true;
-      gsap.set([box, ".upsell__panel"], { clearProps: "all" });
+      gsap.set([box].concat(UPSELL_PARTS), { clearProps: "all" });
       if (lenis) lenis.start();
       if (upsellFocus && upsellFocus.focus) upsellFocus.focus({ preventScroll: true });
     };
