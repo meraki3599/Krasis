@@ -70,7 +70,7 @@
     pullQuote: "We don't build templates. We build identities.",
 
     work: {
-      title: "Our work",
+      title: "Trusted By",
       subtitle: "We have worked with countless brands including brands like:"
     },
 

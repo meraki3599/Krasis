@@ -1,6 +1,6 @@
 /*
-  sections/work.js — Home section 05, "Our work".
-  The "OUR WORK" title and subtitle sit above a strip that scrolls sideways (pinned + scrubbed) at every
+  sections/work.js — Home section 05, "Trusted By".
+  The "TRUSTED BY" title and subtitle sit above a strip that scrolls sideways (pinned + scrubbed) at every
   screen size, with one large card per client built from the supplied logo (monochrome via CSS filter).
   Hovering a card dims the others. With reduced motion the strip is a native swipe row with snap.
   Depends on: GSAP, ScrollTrigger, utils.js, ui.js, data/projects.js, data/copy.js.
