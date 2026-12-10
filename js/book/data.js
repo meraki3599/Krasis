@@ -35,7 +35,7 @@ window.QUOTE = {
       price: 25000,
       badge: "Best value",
       tagline: "Everything in Standard, plus care that never ends.",
-      note: "This is a steal for only ₹5,000 more.",
+      note: "Three extras for ₹5,000 more.",
       features: [
         "Fully custom website design, made for your brand, no templates",
         "Complete development, clean, fast, and responsive across all devices",

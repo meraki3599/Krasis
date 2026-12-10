@@ -97,7 +97,7 @@
       title: "Transparent pricing. No surprises.",
       plans: [
         { id: "standard", name: "Standard", price: 20000, features: planBase, extras: [], cta: "Start with Standard" },
-        { id: "premium", name: "Premium", price: 25000, features: planBase, extras: planExtras, cta: "Go Premium", note: "This is a steal for only ₹5,000 more." }
+        { id: "premium", name: "Premium", price: 25000, features: planBase, extras: planExtras, cta: "Go Premium", note: "Three extras for ₹5,000 more." }
       ],
       footnote: "*A confirmation payment of ₹5,000 is required before the start of the project. The remaining funds will be transferred after completion."
     },
