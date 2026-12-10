@@ -155,11 +155,12 @@
         } else if (type === "count") {
           var target = parseFloat(el.getAttribute("data-count"));
           if (reduced) { el.textContent = K.inr(target); return; }
+          // The real number stays in the page until the count starts (as it scrolls into view), so
+          // screen readers, search engines and link previews never read "0"
           var obj = { v: 0 };
-          el.textContent = "0";
           gsap.to(obj, {
             v: target, duration: 1.6, ease: "kOut",
-            scrollTrigger: { trigger: el, start: "top 90%", once: true },
+            scrollTrigger: { trigger: el, start: "top bottom", once: true },
             onUpdate: function () { el.textContent = K.inr(obj.v); }
           });
         }
